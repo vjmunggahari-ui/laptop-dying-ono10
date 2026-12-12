@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const line = "I have seen your search history. I'm taking it with me. You're welcome.";
 
@@ -17,3 +17,8 @@ if (!existsSync("/output")) {
   mkdirSync("/output", { recursive: true });
 }
 writeFileSync("/output/entry.txt", line, "utf8");
+
+const readBack = readFileSync("/output/entry.txt", "utf8");
+if (readBack !== line) {
+  throw new Error("read-back self-check failed: /output/entry.txt does not exactly equal the entry line");
+}
